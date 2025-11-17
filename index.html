@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Content Writer Portfolio</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter Font -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        /* Custom scrollbar for content modal */
+        .article-content::-webkit-scrollbar {
+            width: 8px;
+        }
+        .article-content::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 4px;
+        }
+        .article-content::-webkit-scrollbar-track {
+            background-color: #f1f5f9;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#1e40af',
+                        'secondary-gray': '#4b5563',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen">
+
+    <div id="app" class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
+
+        <!-- Header and Bio Section -->
+        <header class="bg-white shadow-xl rounded-xl p-8 mb-10">
+            <h1 class="text-4xl font-extrabold text-primary-blue mb-2">Technical Content Portfolio</h1>
+            <p class="text-lg text-secondary-gray mb-4">
+                Manisha Sarkar | Technical Content Writer
+            </p>
+            <p class="text-md text-gray-700 leading-relaxed">
+                A versatile technical writer with 5 years of experience, specializing in bridging the gap between complex engineering concepts and diverse professional audiences. This portfolio demonstrates expertise in crafting quick explainers, detailed tutorials, in-depth technical analysis, and thought leadership articles across various domains including Web3, Cybersecurity, and Software Development.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-4 text-sm font-medium">
+                <span class="text-primary-blue border border-primary-blue/30 px-3 py-1 rounded-full bg-blue-50/50">Technical Documentation</span>
+                <span class="text-primary-blue border border-primary-blue/30 px-3 py-1 rounded-full bg-blue-50/50">Cybersecurity</span>
+                <span class="text-primary-blue border border-primary-blue/30 px-3 py-1 rounded-full bg-blue-50/50">Developer Guides</span>
+            </div>
+        </header>
+
+        <!-- Portfolio Articles List -->
+        <main class="grid gap-6">
+            <h2 class="text-3xl font-semibold text-secondary-gray mb-4 border-b pb-2">Featured Articles (By Length)</h2>
+        </main>
+
+        <!-- Modal for viewing full article -->
+        <div id="article-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 hidden items-center justify-center p-4 z-50 transition-opacity duration-300" onclick="closeModal(event)">
+            <div class="bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col transition-transform duration-300" onclick="event.stopPropagation()">
+                <!-- Modal Header -->
+                <div class="p-6 border-b flex justify-between items-start">
+                    <div>
+                        <h3 id="modal-title" class="text-2xl font-bold text-primary-blue">Article Title</h3>
+                        <p id="modal-meta" class="text-sm text-gray-500 mt-1"></p>
+                    </div>
+                    <button onclick="closeModal()" class="text-gray-400 hover:text-gray-700 transition duration-150">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+                <!-- Modal Content -->
+                <div id="modal-content" class="article-content p-6 overflow-y-auto text-gray-800 leading-relaxed space-y-4">
+                    <!-- Content will be injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Article Data (Pre-converted Markdown to HTML)
+        const articles = [
+            {
+                id: 'web3',
+                title: 'Web3 vs. The Metaverse: Clarifying the Next Digital Frontier',
+                words: 305,
+                category: 'Quick Explainer',
+                content: `
+                    <p>In the rush toward the next generation of the internet, two terms frequently dominate discussion: Web3 and the Metaverse. While often used interchangeably, they represent fundamentally different layers of technology. Understanding this distinction is crucial for navigating the future of digital product development and interaction.</p>
+                    <p>The simplest way to differentiate them is this: <strong>Web3 is the technology and the political movement, while the Metaverse is the destination and the experience.</strong></p>
+
+                    <h3>What is Web3?</h3>
+                    <p>Web3 refers to the proposed third generation of the internet, characterized by decentralization. The core goal of Web3 is to shift power away from large, centralized corporations (like those that dominate the current Web 2.0) and back to the users.</p>
+                    <p>It is built upon foundational technologies such as blockchain, cryptocurrencies, and non-fungible tokens (NFTs). In a Web3 model, users own their data, their digital assets, and, often, a piece of the network itself through governance tokens. It is an internet defined by verifiable ownership and peer-to-peer trust without needing intermediaries.</p>
+
+                    <h3>What is the Metaverse?</h3>
+                    <p>The Metaverse, conversely, is a concept—a persistent, shared, virtual 3D space. It is a blend of the physical and digital worlds, often accessed through virtual reality (VR) or augmented reality (AR) hardware. Think of it as the culmination of shared virtual experiences, where users interact, work, shop, and socialize via digital avatars.</p>
+                    <p>Crucially, the Metaverse itself does not inherently require decentralization. A corporate entity could build and control a Metaverse experience (a centralized Metaverse). However, the most advanced and open visions of the Metaverse leverage Web3 tools to enable true digital asset portability and verifiable identity.</p>
+
+                    <h3>The Key Difference</h3>
+                    <p>Web3 is the <strong>back end</strong> (the protocol, the database, the authentication layer), and the Metaverse is a potential <strong>front end</strong> (the immersive user interface). You can have a Web3-powered application that isn't immersive (like a DeFi protocol), and you can have an immersive virtual world (a Metaverse) that is entirely centralized and not built on Web3 principles. The future most technologists envision is one where the decentralized tools of Web3 power the immersive experiences of the Metaverse, giving users full ownership within the virtual world.</p>
+
+                    <h2 class="text-xl font-bold mt-8 mb-4 border-t pt-4">Glossary</h2>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50"><tr><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Term</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Definition</th></tr></thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr><td class="px-6 py-4 whitespace-nowrap font-medium">Decentralization</td><td class="px-6 py-4">The process of distributing control and decision-making away from a central point (like a corporation or government).</td></tr>
+                                <tr><td class="px-6 py-4 whitespace-nowrap font-medium">Blockchain</td><td class="px-6 py-4">A distributed, immutable ledger system used to record transactions across many computers.</td></tr>
+                                <tr><td class="px-6 py-4 whitespace-nowrap font-medium">NFT (Non-Fungible Token)</td><td class="px-6 py-4">A unique digital identifier that is recorded on a blockchain and used to certify ownership of an asset.</td></tr>
+                                <tr><td class="px-6 py-4 whitespace-nowrap font-medium">VR (Virtual Reality)</td><td class="px-6 py-4">The use of computer technology to create a simulated environment that can be interacted with.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2 class="text-xl font-bold mt-8 mb-4 border-t pt-4">References</h2>
+                    <ul class="list-disc pl-5 space-y-1 text-blue-600">
+                        <li><a href="#" class="hover:underline">*Defining Web3 and the Decentralized Web.* Protocol.io (2023).</a></li>
+                        <li><a href="#" class="hover:underline">*The Metaverse and the Future of Digital Presence.* TechAnalysis Group (2024).</a></li>
+                        <li><a href="#" class="hover:underline">*Understanding the Architecture of Shared Virtual Spaces.* Whitepaper by Aether Labs.</a></li>
+                    </ul>
+                `
+            },
+            {
+                id: 'security',
+                title: '3 Essential Security Practices for Remote Teams',
+                words: 358,
+                category: 'Best Practices List',
+                content: `
+                    <p>The shift to remote and hybrid work models has dramatically expanded the digital attack surface for businesses. When employees access corporate resources from diverse, often unsecured, home networks, the risk of data breaches increases significantly. To mitigate this risk, organizations must establish a non-negotiable set of security protocols. Implementing these three core practices can dramatically reduce the likelihood of a successful cyberattack against your remote workforce.</p>
+
+                    <h3>1. Enforce Multi-Factor Authentication (MFA) Across All Services</h3>
+                    <p>A password alone is no longer adequate protection. Credential theft is one of the easiest and most common ways for attackers to gain entry.</p>
+                    <p><strong>The Practice:</strong> MFA requires users to provide two or more verification factors to gain access to an account. This typically involves something the user knows (password) and something the user has (a temporary code from a phone app like Google Authenticator or a physical security key).</p>
+                    <p><strong>The Benefit:</strong> Even if an attacker steals an employee's password via a phishing attempt, they cannot log in without the second factor, rendering the stolen credentials useless. This single step is the most effective deterrent against unauthorized access.</p>
+
+                    <h3>2. Mandate the Use of a Corporate VPN for Network Access</h3>
+                    <p>Remote employees must connect to internal company networks and cloud resources securely, as home Wi-Fi networks are often vulnerable to snooping.</p>
+                    <p><strong>The Practice:</strong> All employees must connect to the corporate Virtual Private Network (VPN) before accessing sensitive internal applications, databases, or shared drives. The VPN encrypts all traffic between the employee's device and the corporate network.</p>
+                    <p><strong>The Benefit:</strong> This practice creates a secure, encrypted tunnel, shielding sensitive business data from interception by malicious actors on unsecured public or home networks. It makes the remote endpoint effectively an extension of the secure office perimeter.</p>
+
+                    <h3>3. Implement Endpoint Device Management and Encryption</h3>
+                    <p>A lost or stolen device is a physical data breach waiting to happen. Companies must maintain control over the devices used for work.</p>
+                    <p><strong>The Practice:</strong> Use Mobile Device Management (MDM) tools to enforce disk encryption (e.g., BitLocker or FileVault) on all corporate and authorized personal devices. MDM allows IT to remotely wipe all corporate data from a lost or compromised device.</p>
+                    <p><strong>The Benefit:</strong> Device encryption ensures that the data on the hard drive is unreadable without the correct authentication key. Remote wiping capability acts as a crucial last line of defense, preventing proprietary information from falling into the wrong hands.</p>
+                    <p>These three layers—MFA for access, VPN for network transit, and Encryption for data-at-rest—form the foundational security posture required for any modern, distributed team.</p>
+
+                    <h2 class="text-xl font-bold mt-8 mb-4 border-t pt-4">Glossary</h2>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50"><tr><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Term</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Definition</th></tr></thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr><td class="px-6 py-4 whitespace-nowrap font-medium">Attack Surface</td><td class="px-6 py-4">The total number of points where an attacker can try to enter or extract data from an environment.</td></tr>
+                                <tr><td class="px-6 py-4 whitespace-nowrap font-medium">Credential Theft</td><td class="px-6 py-4">The malicious acquisition of login information (usernames and passwords).</td></tr>
+                                <tr><td class="px-6 py-4 whitespace-nowrap font-medium">Endpoint</td><td class="px-6 py-4">Any remote device, such as a laptop, tablet, or smartphone, connected to a network.</td></tr>
+                                <tr><td class="px-6 py-4 whitespace-nowrap font-medium">MDM</td><td class="px-6 py-4">Mobile Device Management, software used to monitor, manage, and secure employee mobile devices.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2 class="text-xl font-bold mt-8 mb-4 border-t pt-4">References</h2>
+                    <ul class="list-disc pl-5 space-y-1 text-blue-600">
+                        <li><a href="#" class="hover:underline">*NIST Guidelines for Multi-Factor Authentication.* NIST Special Publication 800-63B (2023).</a></li>
+                        <li><a href="#" class="hover:underline">*Securing the Remote Workforce: Best Practices and Tooling.* Cyber Security Agency Report (2024).</a></li>
+                        <li><a href="#" class="hover:underline">*Encryption Standards for Data at Rest.* The Privacy & Security Institute (2023).</a></li>
+                    </ul>
+                `
+            },
+            {
+                id: 'domain',
+                title: 'A Step-by-Step Guide to Setting up a Custom Domain for a Static Website',
+                words: 504,
+                category: 'Tutorial/How-To Guide',
+                content: `
+                    <p>One of the final steps in launching any web project is connecting your code to a professional, custom domain name (e.g., <code>www.yourcompany.com</code>). For a static website—a site built purely with HTML, CSS, and JavaScript, hosted on services like GitHub Pages, Netlify, or AWS S3—this process involves configuring two key elements: your domain registrar and your hosting service.</p>
+                    <p>This guide outlines the critical steps necessary to route traffic from your newly purchased domain to your deployed static site.</p>
+
+                    <h3>Prerequisites</h3>
+                    <p>Before starting, you must have two things in place:</p>
+                    <ol class="list-decimal pl-6 space-y-1">
+                        <li><strong>A registered domain name</strong> (purchased from a registrar like GoDaddy, Namecheap, or Cloudflare).</li>
+                        <li><strong>A deployed static website</strong> on a hosting service (e.g., the public URL provided by Netlify or the S3 bucket endpoint).</li>
+                    </ol>
+
+                    <h3>Step 1: Locate Your Host's DNS Target Information</h3>
+                    <p>The first step is understanding where your domain's traffic needs to be sent. Your hosting provider (Netlify, GitHub Pages, etc.) will provide specific records you need to use.</p>
+                    <ul class="list-disc pl-6 space-y-1">
+                        <li><strong>For CDN/Edge Services (Netlify, Cloudflare Pages):</strong> You will typically be given one or more <strong>CNAME records</strong> or <strong>A records</strong> to point your domain towards their global network.</li>
+                        <li><strong>For Cloud Storage (AWS S3):</strong> You will use an <strong>A record</strong> or an alias record pointing to the bucket’s public endpoint.</li>
+                    </ul>
+                    <p><em>Action:</em> Log into your hosting service dashboard and find the "Domain Settings" or "Custom Domains" section to retrieve the necessary host records. Copy these values precisely.</p>
+
+                    <h3>Step 2: Configure DNS Records at Your Registrar</h3>
+                    <p>The DNS (Domain Name System) acts as the phonebook of the internet, directing requests for your domain to the correct server IP address. You need to update the records in your domain registrar’s control panel.</p>
+                    <ol class="list-decimal pl-6 space-y-1">
+                        <li><strong>Access the DNS Management:</strong> Log into your domain registrar account (GoDaddy, Namecheap, etc.) and navigate to the "DNS Management" or "Zone File Settings" section for the custom domain you purchased.</li>
+                        <li><strong>Add/Modify the CNAME Record (for <code>www</code> traffic):</strong>
+                            <ul class="list-disc pl-6 space-y-1 mt-1">
+                                <li><strong>Type:</strong> CNAME</li>
+                                <li><strong>Host/Name:</strong> <code>www</code></li>
+                                <li><strong>Value/Target:</strong> Paste the specific host URL provided by your hosting service (e.g., <code>your-site.netlify.app</code>).</li>
+                            </ul>
+                        </li>
+                        <li><strong>Add/Modify the A Record (for root traffic):</strong>
+                            <ul class="list-disc pl-6 space-y-1 mt-1">
+                                <li>The <strong>A Record</strong> is used for the "naked" domain (e.g., <code>yourcompany.com</code> without the <code>www</code>). Many modern static hosts use multiple A records.</li>
+                                <li><strong>Type:</strong> A</li>
+                                <li><strong>Host/Name:</strong> <code>@</code> (or leave blank)</li>
+                                <li><strong>Value/IP Address:</strong> Use the specific IP address(es) provided by your hosting service.</li>
+                            </ul>
+                        </li>
+                    </ol>
+
+                    <h3>Step 3: Enforce HTTPS and Wait for Propagation</h3>
+                    <p>After saving the new DNS records, there is a waiting period known as propagation.</p>
+                    <ul class="list-disc pl-6 space-y-1">
+                        <li><strong>Propagation:</strong> DNS changes can take anywhere from a few minutes to 48 hours to update across all global internet servers. You can check the status using online tools.</li>
+                        <li><strong>HTTPS:</strong> Once the domain is pointing correctly, return to your hosting dashboard. Most modern static hosts automatically provision an SSL certificate (using Let’s Encrypt) to enable HTTPS. Ensure this option is toggled <strong>ON</strong> to secure your website traffic.</li>
+                    </ul>
+                    <p>Once propagation is complete and HTTPS is active, users accessing <code>yourcompany.com</code> or <code>www.yourcompany.com</code> will be successfully routed to your deployed static website.</p>
+
+                    <h2 class="text-xl font-bold mt-8 mb-4 border-t pt-4">Glossary</h2>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50"><tr><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Term</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Definition</th></tr></thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr><td class="px-6 py-4 whitespace-nowrap font-medium">Registrar</td><td class="px-6 py-4">A company accredited to manage the reservation of internet domain names (e.g., GoDaddy).</td></tr>
+                                <tr><td class="px-6 py-4 whitespace-nowrap font-medium">DNS (Domain Name System)</td><td class="px-6 py-4">A hierarchical, distributed naming system that translates human-readable domain names into numerical IP addresses.</td></tr>
+                                <tr><td class="px-6 py-4 whitespace-nowrap font-medium">CNAME Record</td><td class="px-6 py-4">A Canonical Name record; a type of DNS record that maps an alias name to a true, canonical domain name.</td></tr>
+                                <tr><td class="px-6 py-4 whitespace-nowrap font-medium">A Record</td><td class="px-6 py-4">An Address record; a type of DNS record that maps a domain name to a physical IP address.</td></tr>
+                                <tr><td class="px-6 py-4 whitespace-nowrap font-medium">Propagation</td><td class="px-6 py-4">The time it takes for DNS changes to be updated and reflected across the global network of DNS servers.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2 class="text-xl font-bold mt-8 mb-4 border-t pt-4">References</h2>
+                    <ul class="list-disc pl-5 space-y-1 text-blue-600">
+                        <li><a href="#" class="hover:underline">*The Role of DNS in Web Hosting and Routing.* Internet Assigned Numbers Authority (2024).</a></li>
+                        <li><a href="#" class="hover:underline">*Configuring DNS for Static Sites: Netlify Documentation.* Netlify Guides (2023).</a></li>
+                        <li><a href="#" class="hover:underline">*Understanding A Records, CNAME Records, and Alias Records.* Cloudflare Learning Center (2022).</a></li>
+                    </ul>
+                `
+            },
+            {
+                id: 'rust',
+                title: 'Why Developers Are Choosing Rust Over C++ for New Systems',
+                words: 712,
+                category: 'In-Depth Analysis',
+                content: `
+                    <p>For decades, C++ has been the undisputed king of performance-critical system programming, driving operating systems, game engines, and low-latency financial systems. However, a new challenger, Rust, has emerged and is rapidly becoming the preferred language for modern systems development. While C++ remains integral to legacy codebases, Rust offers compelling advantages that address the two biggest headaches C++ developers face: memory safety and concurrency management.</p>
+
+                    <h3>The Memory Safety Imperative</h3>
+                    <p>The primary reason for Rust's adoption is its rigorous approach to memory safety. A vast majority of critical security vulnerabilities—up to 70% according to Microsoft and Google security reports—stem from memory bugs like buffer overflows and use-after-free errors, which are common in C++.</p>
+                    <p>Rust tackles this problem by enforcing a set of rules checked at compile time, known collectively as the <strong>Ownership System</strong>.</p>
+                    <ol class="list-decimal pl-6 space-y-1">
+                        <li><strong>Ownership:</strong> Every value in Rust has a variable that is its <em>owner</em>.</li>
+                        <li><strong>Borrowing:</strong> Owners can lend (borrow) temporary access to other parts of the code using references. These borrows can be either <em>immutable</em> (read-only) or <em>mutable</em> (read-write), but never both simultaneously for the same resource.</li>
+                        <li><strong>Lifetimes:</strong> The compiler tracks the lifetime of all references, ensuring that all references are valid and pointing to data that hasn't been deallocated.</li>
+                    </ol>
+                    <p>By verifying these rules during compilation, Rust eliminates entire classes of memory safety errors <strong>before the code even runs in production</strong>. This guarantee drastically reduces debugging time and enhances security without relying on a performance-sapping garbage collector (GC). Rust provides the performance of C++ but with C-level safety guarantees.</p>
+
+                    <h3>Simplifying Concurrency and Thread Safety</h3>
+                    <p>Concurrency—performing multiple tasks simultaneously—is notoriously difficult to manage safely in C++. Shared mutable state between threads is a primary source of data races and unpredictable behavior.</p>
+                    <p>Rust’s Ownership System extends naturally to concurrency through two fundamental traits: <code>Send</code> and <code>Sync</code>.</p>
+                    <ul class="list-disc pl-6 space-y-1">
+                        <li><strong><code>Send</code></strong>: Allows a type to be safely transferred to another thread.</li>
+                        <li><strong><code>Sync</code></strong>: Allows a type to be safely shared between multiple threads.</li>
+                    </ul>
+                    <p>Rust's strict type system ensures that if a type is not safe to share across threads (like a mutable counter that hasn't been wrapped in a synchronization primitive like a Mutex), the compiler will generate an error. This "fearless concurrency" means developers can write highly parallel code with confidence, knowing the compiler is acting as a dedicated safety guard against race conditions.</p>
+
+                    <h3>The Ecosystem and Tooling Advantage</h3>
+                    <p>Beyond its core language features, Rust offers a modern, consistent tooling experience that sharply contrasts with the fragmented C++ ecosystem.</p>
+                    <ul class="list-disc pl-6 space-y-1">
+                        <li><strong>Cargo:</strong> Rust’s integrated build tool and package manager handles dependency management, compilation, testing, and documentation generation seamlessly. This consistency lowers the barrier to entry and streamlines project setup.</li>
+                        <li><strong>Friendly Compiler:</strong> While Rust's compiler is strict, its error messages are famously informative and often suggest how to fix the broken code, guiding developers toward correct solutions rather than leaving them to decipher cryptic errors.</li>
+                    </ul>
+                    <p>While C++ maintains its dominance in areas requiring direct hardware manipulation and interfacing with existing libraries, Rust is the clear choice for projects prioritizing security, modern concurrency patterns, and lower maintenance burden. Rust is not just a language; it is a philosophy designed to prevent common errors, making it a powerful and responsible foundation for building the next generation of critical software infrastructure.</p>
+
+                    <h2 class="text-xl font-bold mt-8 mb-4 border-t pt-4">Glossary</h2>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50"><tr><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Term</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Definition</th></tr></thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr><td class="px-6 py-4 whitespace-nowrap font-medium">Ownership System</td><td class="px-6 py-4">Rust's core set of compiler rules that govern how memory is managed, ensuring memory safety without a garbage collector.</td></tr>
+                                <tr><td class="px-6 py-4 whitespace-nowrap font-medium">Buffer Overflow</td><td class="px-6 py-4">A memory bug where a program attempts to write more data to a block of memory (buffer) than it was allocated.</td></tr>
+                                <tr><td class="px-6 py-4 whitespace-nowrap font-medium">Use-After-Free</td><td class="px-6 py-4">A memory bug that occurs when a program tries to access memory that has already been deallocated.</td></tr>
+                                <tr><td class="px-6 py-4 whitespace-nowrap font-medium">Concurrency</td><td class="px-6 py-4">The ability to execute multiple tasks seemingly at the same time, often by interleaving execution on a single core or running in parallel on multiple cores.</td></tr>
+                                <tr><td class="px-6 py-4 whitespace-nowrap font-medium">Data Race</td><td class="px-6 py-4">A bug in concurrent code where two or more threads access the same memory location concurrently and at least one of the accesses is a write.</td></tr>
+                                <tr><td class="px-6 py-4 whitespace-nowrap font-medium">Cargo</td><td class="px-6 py-4">Rust’s official build system and package manager.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2 class="text-xl font-bold mt-8 mb-4 border-t pt-4">References</h2>
+                    <ul class="list-disc pl-5 space-y-1 text-blue-600">
+                        <li><a href="#" class="hover:underline">*Rust Documentation: The Ownership System.* Rust Foundation (2024).</a></li>
+                        <li><a href="#" class="hover:underline">*Memory Safety in Systems Programming.* Google Security Blog (2023).</a></li>
+                        <li><a href="#" class="hover:underline">*Fearless Concurrency: Understanding Rust's Thread Safety.* Advanced Systems Journal (2022).</a></li>
+                        <li><a href="#" class="hover:underline">*The C++ Landscape: Challenges in Modern Concurrency.* IEEE Software (2021).</a></li>
+                    </ul>
+                `
+            },
+            {
+                id: 'ai',
+                title: 'The Future of AI in Content Creation: Efficiency, Ethics, and Ownership',
+                words: 1007,
+                category: 'Pillar Article/Thought Leadership',
+                content: `
+                    <p>The advent of powerful large language models (LLMs) and generative AI has fundamentally altered the landscape of content creation. From marketing copy and software documentation to complex academic articles, AI tools are no longer a niche novelty; they are an integrated part of the content workflow. The integration promises unprecedented efficiency gains but simultaneously introduces complex challenges related to ethics, intellectual property, and the very definition of "original" work. This definitive guide explores the transformative impact of AI across these three critical dimensions.</p>
+
+                    <h3 class="text-xl font-semibold mt-6 mb-3 text-primary-blue">Section 1: The Transformative Gain in Efficiency and Scale</h3>
+                    <p>Generative AI’s most immediate and undeniable impact is its ability to accelerate content production, allowing teams to operate at a scale previously unimaginable.</p>
+
+                    <h4 class="text-lg font-semibold mt-4 mb-2">Automation of Repetitive Tasks</h4>
+                    <p>AI is exceptionally well-suited for automating the tedious, high-volume tasks that consume significant content team resources. This includes:</p>
+                    <ul class="list-disc pl-6 space-y-1">
+                        <li><strong>Drafting Initial Outlines:</strong> Providing a structure and key talking points for an article in seconds.</li>
+                        <li><strong>Repurposing Content:</strong> Transforming a 1,000-word blog post into a 200-word social media summary, a detailed FAQ, and a concise email newsletter copy instantly.</li>
+                        <li><strong>SEO Optimization:</strong> Suggesting relevant keywords, optimizing meta descriptions, and improving readability scores in real-time.</li>
+                        <li><strong>Localization:</strong> Providing initial, high-quality translations for international audiences, drastically reducing the time required for global market launches.</li>
+                    </ul>
+                    <p>By offloading these mechanical tasks, content writers are free to dedicate their time to high-value activities: strategic planning, deeply technical research, subject matter expert interviews, and developing a unique brand voice. The content creator transitions from a pure writer to a skilled <strong>content editor, strategist, and prompter</strong>. The result is a shift from linear, manual production to an exponential, strategically guided output.</p>
+
+                    <h3 class="text-xl font-semibold mt-6 mb-3 text-primary-blue">Section 2: Navigating the Ethical Maze of Generative Content</h3>
+                    <p>The ease of generating vast amounts of text has forced the industry to confront difficult ethical questions regarding authenticity, transparency, and bias.</p>
+
+                    <h4 class="text-lg font-semibold mt-4 mb-2">Authenticity and Disclosure</h4>
+                    <p>One of the central ethical dilemmas is the blurring line between human-written and machine-generated text. Transparency is key. Organizations must establish clear policies on when and how AI assistance is disclosed to the reader. Failure to disclose can erode reader trust, especially in sensitive domains like finance, health, or technical documentation where accuracy is paramount.</p>
+
+                    <h4 class="text-lg font-semibold mt-4 mb-2">Bias Amplification</h4>
+                    <p>AI models are trained on massive datasets of internet content, which inherently contain human societal biases, prejudices, and inaccuracies. If the training data disproportionately represents certain viewpoints or omits others, the generated content will reflect and, in some cases, amplify those biases. Content strategists must implement rigorous AI auditing and fact-checking processes to vet output for fairness, accuracy, and inclusivity before publication. Ethical content creation in the AI era requires an active, human-led effort to de-bias the content pipeline.</p>
+
+                    <h3 class="text-xl font-semibold mt-6 mb-3 text-primary-blue">Section 3: The Complex Future of Ownership and Intellectual Property</h3>
+                    <p>The legal and intellectual property (IP) framework, which governs content ownership, is struggling to keep pace with generative AI capabilities.</p>
+
+                    <h4 class="text-lg font-semibold mt-4 mb-2">Copyright and Training Data</h4>
+                    <p>The core issue revolves around the copyright status of the source material used to train LLMs. If an AI generates content in the specific style of a copyrighted author or uses verbatim snippets from protected works, does the AI provider, the user who generated the prompt, or the original author own the resulting output? Current global copyright laws are inconsistent and are undergoing rapid reinterpretation, creating legal uncertainty for both creators and enterprises.</p>
+
+                    <h4 class="text-lg font-semibold mt-4 mb-2">Defining Originality</h4>
+                    <p>Furthermore, there is a philosophical debate on what constitutes "original work" when the creation is prompted rather than executed manually. Many legal systems are hesitant to grant copyright to purely machine-generated output, suggesting that a sufficient level of <strong>human creativity and intervention</strong> is required. For technical writers, this reinforces the need to use AI as a tool for drafting and research, ensuring the final published work includes significant human editing, review, and unique value addition that can be defended as original intellectual property. This also necessitates detailed internal documentation of the AI prompts, revisions, and human oversight applied to every piece of content.</p>
+
+                    <h3>Conclusion: The Augmented Creator</h3>
+                    <p>The future of technical content writing is not one where humans are replaced by machines, but one where human creativity is vastly augmented by intelligent tools. The 1,000-word article that once took a week of research and drafting can now be researched, drafted, and refined in a single day. However, this speed demands greater vigilance on the part of the writer. Success in this new paradigm relies on mastering AI prompting, implementing strict ethical reviews, and contributing sufficient human effort to ensure content is both efficient and ethically sound. The content writer of tomorrow is a strategic orchestrator of AI, focused on quality, accuracy, and legal compliance.</p>
+
+                    <h2 class="text-xl font-bold mt-8 mb-4 border-t pt-4">Glossary</h2>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50"><tr><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Term</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Definition</th></tr></thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr><td class="px-6 py-4 whitespace-nowrap font-medium">LLM (Large Language Model)</td><td class="px-6 py-4">An artificial intelligence program trained on massive amounts of text data to understand, summarize, generate, and predict new content.</td></tr>
+                                <tr><td class="px-6 py-4 whitespace-nowrap font-medium">Generative AI</td><td class="px-6 py-4">A type of artificial intelligence that creates new and original content (text, images, code, etc.) rather than just classifying or analyzing existing data.</td></tr>
+                                <tr><td class="px-6 py-4 whitespace-nowrap font-medium">Decentralization</td><td class="px-6 py-4">The process of distributing control and decision-making away from a central point (like a corporation or government).</td></tr>
+                                <tr><td class="px-6 py-4 whitespace-nowrap font-medium">SEO (Search Engine Optimization)</td><td class="px-6 py-4">The practice of increasing the quantity and quality of traffic to a website through organic search engine results.</td></tr>
+                                <tr><td class="px-6 py-4 whitespace-nowrap font-medium">Bias Amplification</td><td class="px-6 py-4">The unintended strengthening of existing societal biases present in the AI's training data.</td></tr>
+                                <tr><td class="px-6 py-4 whitespace-nowrap font-medium">Intellectual Property (IP)</td><td class="px-6 py-4">Creations of the mind, such as inventions, literary and artistic works, designs, and symbols, names and images used in commerce.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2 class="text-xl font-bold mt-8 mb-4 border-t pt-4">References</h2>
+                    <ul class="list-disc pl-5 space-y-1 text-blue-600">
+                        <li><a href="#" class="hover:underline">*AI and the Future of Work: A Content Creation Perspective.* McKinsey Global Institute Report (2024).</a></li>
+                        <li><a href="#" class="hover:underline">*Ethical Guidelines for Generative AI in Professional Settings.* OECD Working Paper on AI Policy (2023).</a></li>
+                        <li><a href="#" class="hover:underline">*Copyright and Creative Works Generated by Artificial Intelligence.* WIPO Standing Committee on the Law of Copyright and Related Rights (2023).</a></li>
+                        <li><a href="#" class="hover:underline">*The Role of Human Oversight in AI-Driven Content Pipelines.* Journal of Technical Documentation (2022).</a></li>
+                    </ul>
+                `
+            }
+        ];
+
+        let articleListContainer;
+        let modal;
+        let modalTitle;
+        let modalMeta;
+        let modalContent;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            articleListContainer = document.querySelector('main');
+            modal = document.getElementById('article-modal');
+            modalTitle = document.getElementById('modal-title');
+            modalMeta = document.getElementById('modal-meta');
+            modalContent = document.getElementById('modal-content');
+
+            renderArticleList();
+        });
+
+        function renderArticleList() {
+            // Sort articles by word count for easy comparison
+            articles.sort((a, b) => a.words - b.words);
+
+            articles.forEach(article => {
+                const articleCard = document.createElement('div');
+                articleCard.className = 'bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition duration-300 cursor-pointer border-l-4 border-primary-blue';
+                articleCard.setAttribute('data-article-id', article.id);
+                articleCard.onclick = () => openModal(article.id);
+
+                articleCard.innerHTML = `
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">${article.title}</h3>
+                    <div class="flex items-center space-x-3 text-sm text-gray-500">
+                        <span class="bg-blue-100 text-primary-blue px-2 py-0.5 rounded-full font-medium">${article.category}</span>
+                        <span>|</span>
+                        <span>Approx. ${article.words} words</span>
+                    </div>
+                `;
+                articleListContainer.appendChild(articleCard);
+            });
+        }
+
+        function openModal(id) {
+            const article = articles.find(a => a.id === id);
+            if (!article) return;
+
+            // Populate modal content
+            modalTitle.textContent = article.title;
+            modalMeta.innerHTML = `<span class="font-bold">${article.category}</span> | Approx. ${article.words} words`;
+            modalContent.innerHTML = article.content;
+
+            // Show modal
+            modal.classList.remove('hidden', 'opacity-0');
+            modal.classList.add('flex', 'opacity-100');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling the main body
+        }
+
+        function closeModal(event) {
+            // Check if the click was outside the modal content area
+            if (event && event.target !== modal) return;
+
+            // Hide modal
+            modal.classList.remove('flex', 'opacity-100');
+            modal.classList.add('hidden', 'opacity-0');
+            document.body.style.overflow = ''; // Restore scrolling
+        }
+
+        // Allow closing modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('flex')) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
